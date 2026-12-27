@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة رعاية النزلاء | نسخة تجريبية</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #16a34a;
+      --info: #2563eb;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .demo-banner {
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1px solid #fcd34d;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 18px;
+    }
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-local { background: #e0f2fe; color: #075985; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    button:hover { background: #f8fafc; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-danger { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    nav {
+      display: flex; gap: 6px; padding: 10px 20px; background: var(--surface);
+      border-bottom: 1px solid var(--border); overflow-x: auto;
+    }
+    nav button { white-space: nowrap; border-radius: 999px; }
+    nav button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .stat-card .label { font-size: 12px; color: var(--muted); }
+    .stat-card .val { font-size: 26px; font-weight: 800; margin-top: 4px; color: var(--primary); }
+    .toolbar {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+      background: var(--surface); padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    input, select, textarea {
+      padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 13px; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #99f6e4; border-color: var(--primary); }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+    .mrn { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .patient-name { font-size: 16px; font-weight: 700; margin: 2px 0; }
+    .tag {
+      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    }
+    .triage-red { background: #fee2e2; color: #b91c1c; }
+    .triage-orange { background: #ffedd5; color: #c2410c; }
+    .triage-green { background: #dcfce7; color: #15803d; }
+    .dept-tag { background: #f1f5f9; color: #334155; }
+    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); }
+    .empty {
+      background: var(--surface); border: 1px dashed #cbd5e1;
+      border-radius: 12px; padding: 30px; text-align: center; color: var(--muted);
+    }
+    .beds-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .bed-card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .bed-card.occupied { border-color: #fca5a5; background: #fef2f2; }
+    .bed-card.available { border-color: #86efac; background: #f0fdf4; }
+    dialog {
+      border: none; border-radius: 14px; padding: 20px; width: min(540px, 94vw);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { margin: 0; font-size: 17px; }
+    .form-grid { display: grid; gap: 10px; }
+    .form-grid label { font-size: 12px; font-weight: 700; color: var(--muted); display: grid; gap: 4px; }
+    .timeline-item {
+      border-right: 3px solid var(--primary);
+      padding: 8px 12px; margin-bottom: 10px; background: #f8fafc; border-radius: 0 8px 8px 0;
+    }
+    .timeline-meta { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; background: #0f172a; color: #fff;
+      padding: 10px 16px; border-radius: 8px; font-size: 13px; display: none; z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-banner">
+    <span>تنبيه: نسخة تجريبية للعرض — البيانات المعروضة وهمية 100% ولا تمثل مرضى حقيقيين.</span>
+    <span id="connStatus" class="badge badge-local">الوضع المحلي (للعرض)</span>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">ر</div>
+      <div>
+        <h1>بوابة رعاية النزلاء</h1>
+        <p>نظام إلكتروني داخلي لمسار المريض (استقبال ← طوارئ ← عيادات ← مختبر/صيدلية ← تنويم)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button onclick="openSettings()">إعدادات الاتصال (Supabase)</button>
+      <button onclick="openNewPatient()" class="btn-primary">+ فتح ملف / زيارة</button>
+      <button onclick="loadData()">تحديث</button>
+    </div>
+  </header>
+
+  <nav id="navTabs">
+    <button class="active" data-tab="overview">البوابة الرئيسية</button>
+    <button data-tab="records">الاستقبال والملفات</button>
+    <button data-tab="er">الطوارئ</button>
+    <button data-tab="clinics">العيادات الخارجية</button>
+    <button data-tab="lab_pharmacy">المختبر والصيدلية</button>
+    <button data-tab="inpatient">التنويم والأسرّة</button>
+  </nav>
+
+  <main>
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="ابحث برقم الملف (MRN) أو الاسم أو الشكوى..." style="flex:1; min-width:220px;" />
+      <select id="triageFilter">
+        <option value="">كل مستويات الفرز</option>
+        <option value="red">أحمر (حرج)</option>
+        <option value="orange">برتقالي (عاجل)</option>
+        <option value="green">أخضر (مستقر)</option>
+      </select>
+    </div>
+
+    <section id="contentArea"></section>
+  </main>
+
+  <!-- نافذة إعدادات الاتصال -->
+  <dialog id="settingsModal">
+    <div class="modal-head">
+      <h3>إعدادات الاتصال بقاعدة البيانات (Supabase)</h3>
+      <button onclick="document.getElementById('settingsModal').close()">إغلاق</button>
+    </div>
+    <div class="form-grid">
+      <label>
+        وضع التشغيل
+        <select id="cfgMode">
+          <option value="SUPABASE">Supabase (قاعدة بيانات PostgreSQL)</option>
+          <option value="LOCAL">الوضع المحلي (ذاكرة المتصفح فقط)</option>
+        </select>
+      </label>
+      <label>
+        Project URL
+        <input type="url" id="cfgUrl" placeholder="https://xxxx.supabase.co" dir="ltr" />
+      </label>
+      <label>
+        anon public key
+        <textarea id="cfgKey" rows="3" placeholder="eyJhbGciOi..." dir="ltr"></textarea>
+      </label>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+        <button onclick="saveSettings()" class="btn-primary">حفظ وتحديث</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- نافذة فتح ملف / زيارة جديدة -->
+  <dialog id="newPatientModal">
+    <div class="modal-head">
+      <h3>فتح ملف مريض / زيارة جديدة (وهمي للعرض)</h3>
+      <button onclick="document.getElementById('newPatientModal').close()">إغلاق</button>
+    </div>
+    <form class="form-grid" onsubmit="submitNewPatient(event)">
+      <label>رقم الملف (MRN)
+        <input type="text" id="npMrn" required />
+      </label>
+      <label>اسم المريض (وهمي)
+        <input type="text" id="npName" placeholder="مثال: أحمد تجريبي (وهمي)" required />
+      </label>
+      <label>رقم الجوال
+        <input type="text" id="npPhone" placeholder="0500000000" />
+      </label>
+      <label>توجيه أولي إلى القسم
+        <select id="npDept">
+          <option value="records">الاستقبال والملفات</option>
+          <option value="er">الطوارئ</option>
+          <option value="clinics">العيادات الخارجية (الباطنية)</option>
+        </select>
+      </label>
+      <label>الفرز (للطوارئ)
+        <select id="npTriage">
+          <option value="">غير محدد</option>
+          <option value="red">أحمر (حرج)</option>
+          <option value="orange">برتقالي (عاجل)</option>
+          <option value="green">أخضر (مستقر)</option>
+        </select>
+      </label>
+      <label>الشكوى الرئيسية
+        <textarea id="npComplaint" rows="2" placeholder="وصف مختصر للحالة..." required></textarea>
+      </label>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+        <button type="submit" class="btn-primary">حفظ وإنشاء الزيارة</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- نافذة السجل الزمني والإجراءات -->
+  <dialog id="timelineModal">
+    <div class="modal-head">
+      <h3 id="tlTitle">السجل الزمني للزيارة</h3>
+      <button onclick="document.getElementById('timelineModal').close()">إغلاق</button>
+    </div>
+    <div id="tlBody" style="max-height:300px; overflow-y:auto; margin-bottom:14px;"></div>
+    <div class="form-grid" style="border-top:1px solid var(--border); padding-top:12px;">
+      <label>إضافة ملاحظة جديدة في السجل
+        <input type="text" id="tlNoteInput" placeholder="اكتب ملاحظة طبية أو إدارية..." />
+      </label>
+      <button onclick="submitTimelineNote()" class="btn-primary">إضافة للسجل</button>
+    </div>
+  </dialog>
+
+  <!-- نافذة طلب مختبر / وصفة -->
+  <dialog id="orderModal">
+    <div class="modal-head">
+      <h3>إرسال طلب مختبر / وصفة دوائية</h3>
+      <button onclick="document.getElementById('orderModal').close()">إغلاق</button>
+    </div>
+    <form class="form-grid" onsubmit="submitOrder(event)">
+      <label>نوع الطلب
+        <select id="ordType">
+          <option value="lab">تحليل مختبر</option>
+          <option value="medication">وصفة علاجية (صيدلية)</option>
+        </select>
+      </label>
+      <label>تفاصيل الطلب
+        <textarea id="ordDetails" rows="3" placeholder="مثال: تحليل CBC + وظائف كلى" required></textarea>
+      </label>
+      <button type="submit" class="btn-primary">إرسال الطلب</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEPT_LABELS = {
+      records: "الاستقبال والملفات",
+      er: "الطوارئ",
+      clinics: "العيادات الخارجية",
+      lab_pharmacy: "المختبر والصيدلية",
+      inpatient: "التنويم",
+      discharged: "خروج"
+    };
+
+    const TRIAGE_LABELS = { red: "أحمر (حرج)", orange: "برتقالي (عاجل)", green: "أخضر (مستقر)" };
+
+    let state = {
+      tab: "overview",
+      visits: [],
+      beds: [],
+      activeVisitId: null
+    };
+
+    function getCfg() {
+      return {
+        mode: localStorage.getItem("care_cfg_mode") || "LOCAL",
+        url: (localStorage.getItem("care_cfg_url") || "").replace(/\/$/, ""),
+        key: localStorage.getItem("care_cfg_key") || ""
+      };
+    }
+
+    function isSupabaseReady() {
+      const c = getCfg();
+      return c.mode === "SUPABASE" && c.url.startsWith("http") && c.key.length > 20;
+    }
+
+    function sbHeaders() {
+      const c = getCfg();
+      return {
+        "Content-Type": "application/json",
+        "apikey": c.key,
+        "Authorization": `Bearer ${c.key}`,
+        "Prefer": "return=representation"
+      };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => el.style.display = "none", 3000);
+    }
+
+    function seedLocalData() {
+      const existing = localStorage.getItem("care_local_visits");
+      if (existing) return;
+      const sampleVisits = [
+        {
+          id: 1, visit_code: "V-2026-01", current_dept: "records", triage_level: null, clinic_name: null,
+          chief_complaint: "مراجعة عامة وإصدار ملف", opened_at: new Date().toISOString(),
+          patients: { mrn: "MRN-1001", full_name: "خالد تجريبي (وهمي)", phone: "0500000001" },
+          orders: [],
